@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ikram Zerhouni – Développeuse web</title>
+<meta name="description" content="Portfolio d’Ikram Zerhouni, développeuse web full-stack (Laravel, React).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#150b1c;--pink:#ff8fb8;--hot:#ff7ab5;--deep:#ffc2dd;--ink:#f6e6ef;--mute:#c9a9bd;--card:#241230;--soft:#3a1f45;--line:#4a2a57;--btn:#d6336c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;margin:0;line-height:1.1;color:var(--deep)}
+a{color:var(--hot);font-weight:700}
+:focus-visible{outline:3px dashed var(--hot);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem;position:relative;z-index:1}
+
+/* glowing background blobs */
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
+.b1{width:26rem;height:26rem;background:#ff4f9a;top:-8rem;left:-8rem}
+.b2{width:22rem;height:22rem;background:#9b5de5;bottom:-6rem;right:-6rem;animation-delay:-6s}
+
+/* nav */
+header.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(21,11,28,.7);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+.logo{font:700 1.4rem Fredoka,sans-serif;color:var(--deep);text-decoration:none}
+nav{display:flex;gap:.3rem}
+nav a{color:var(--ink);text-decoration:none;padding:.3rem .9rem;border-radius:999px;font-weight:700;transition:background .2s}
+nav a:hover{background:var(--soft)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;padding:4rem 0 3rem}
+.hi{display:inline-block;background:var(--soft);padding:.3rem 1rem;border-radius:999px;font-weight:700}
+h1{font-size:clamp(2.8rem,8vw,5rem);font-weight:700;margin:1rem 0 .4rem;text-shadow:0 0 36px rgba(255,111,168,.5)}
+.typed{font:600 clamp(1.3rem,3.5vw,1.8rem) Fredoka,sans-serif;color:var(--hot);min-height:2.2rem}
+.typed::after{content:"|";animation:blink 1s steps(1) infinite;margin-left:2px}
+.lead{max-width:30rem;color:var(--mute);margin:1rem 0 0}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.btn{padding:.75rem 1.6rem;border-radius:999px;text-decoration:none;font:600 1rem Fredoka,sans-serif;background:var(--card);color:var(--deep);border:2px solid var(--line);transition:transform .2s,box-shadow .2s}
+.btn.main{background:linear-gradient(135deg,#ff5fa2,#d6336c);color:#fff;border:0;box-shadow:0 8px 24px rgba(255,79,154,.4)}
+.btn:hover{transform:translateY(-4px) scale(1.04)}
+.photo{position:relative;justify-self:center;width:min(17rem,70vw);aspect-ratio:1}
+.photo .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff5fa2,#9b5de5,#ffc2dd,#ff5fa2);animation:spin 8s linear infinite}
+.photo .face{position:absolute;inset:.6rem;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:7rem;overflow:hidden}
+.photo .face img{width:100%;height:100%;object-fit:cover}
+.st{position:absolute;font-size:2rem;animation:bounce 3s ease-in-out infinite}
+.s1{top:-.5rem;right:.5rem}.s2{bottom:1rem;left:-1.2rem;animation-delay:.8s}.s3{bottom:-.8rem;right:1.5rem;animation-delay:1.6s}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;margin-bottom:2rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:1rem 1.2rem}
+.stat b{display:block;font:700 1.4rem Fredoka,sans-serif;color:var(--deep)}
+.stat span{color:var(--mute);font-size:.95rem}
+
+section{padding:3rem 0}
+h2{font-size:clamp(1.9rem,5vw,2.6rem);margin-bottom:.4rem}
+.sub{color:var(--mute);margin:0 0 1.8rem}
+
+/* project */
+.project{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:1.8rem;padding:1.6rem;transition:transform .3s,box-shadow .3s}
+.project:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(255,79,154,.2)}
+.win{background:#120a18;border:1px solid var(--line);border-radius:1rem;overflow:hidden}
+.win .dots{display:flex;gap:.35rem;padding:.6rem .8rem;background:var(--soft)}
+.win .dots i{width:.7rem;height:.7rem;border-radius:50%;background:var(--pink)}
+.win .dots i:nth-child(2){background:#ffd166}.win .dots i:nth-child(3){background:#8be9b0}
+.rows{padding:.9rem;display:grid;gap:.5rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:var(--card);border-radius:.7rem;padding:.55rem .8rem;font-size:.9rem}
+.badge{font-size:.75rem;font-weight:700;padding:.1rem .6rem;border-radius:999px;background:var(--soft);color:var(--deep)}
+.badge.ok{background:#1f4a35;color:#9df2c4}.badge.wip{background:#4d3a14;color:#ffd98a}
+.project h3{font-size:1.9rem;margin-bottom:.5rem}
+.project p{margin:.4rem 0;color:var(--mute)}
+.tags{display:flex;gap:.45rem;flex-wrap:wrap;list-style:none;padding:0;margin:1rem 0}
+.tags li,.chip{background:var(--soft);color:var(--deep);padding:.25rem .85rem;border-radius:999px;font-weight:700;font-size:.92rem}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.2rem}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:1.5rem;transition:transform .25s,border-color .25s}
+.skill:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--pink)}
+.skill .em{font-size:2.4rem;display:inline-block;animation:bounce 3s ease-in-out infinite}
+.skill:nth-child(2) .em{animation-delay:.6s}.skill:nth-child(3) .em{animation-delay:1.2s}
+.skill h3{font-size:1.4rem;margin:.4rem 0 .8rem}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+
+/* contact */
+.contact{text-align:center;background:linear-gradient(135deg,#3a1450,#5c1a45);border:1px solid var(--line);border-radius:2rem;padding:3rem 1.5rem}
+.contact p{color:var(--ink);max-width:28rem;margin:.8rem auto 1.6rem}
+.links{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem}
+footer{text-align:center;color:var(--mute);padding:2rem 0 3rem;font-size:.95rem}
+
+.float{position:fixed;bottom:-2rem;z-index:0;pointer-events:none;animation:rise linear forwards}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+@keyframes rise{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{to{transform:translate(4rem,3rem) scale(1.15)}}
+@keyframes blink{50%{opacity:0}}
+@media (max-width:720px){
+  .hero,.project{grid-template-columns:1fr}
+  .photo{order:-1}
+  nav a{padding:.3rem .6rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="#top">Ikram ✿</a>
+  <nav aria-label="Navigation"><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<div class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <span class="hi">👋 Salut, moi c’est</span>
+      <h1>Ikram Zerhouni</h1>
+      <div class="typed" id="typed" aria-label="Développeuse web full-stack">Développeuse web full-stack</div>
+      <p class="lead">Je crée des applications avec Laravel et React, de la base de données jusqu’à une interface douce et facile à utiliser.</p>
+      <div class="btns">
+        <a class="btn main" href="#projets">Voir mes projets</a>
+        <a class="btn" href="#contact">Me contacter</a>
+      </div>
+    </div>
+    <div class="photo" aria-hidden="true">
+      <div class="ring"></div>
+      <!-- Pour mettre ta photo : remplace 👩‍💻 par <img src="photo.jpg" alt="Ikram"> et ajoute photo.jpg dans le repo -->
+      <div class="face"><img src="c:\Users\ikram\Downloads\WhatsApp Image 2026-11-28 at 20.53.36.jpeg" alt="Ikram"></div>
+      <span class="st s1">💗</span><span class="st s2">✨</span><span class="st s3">🎀</span>
+    </div>
+  </div>
+
+  <div class="stats rv">
+    <div class="stat"><b>Laravel + React</b><span>ma stack principale</span></div>
+    <div class="stat"><b>Full-stack</b><span>API et interface</span></div>
+    <div class="stat"><b>Safi, Maroc</b><span>ouverte aux stages</span></div>
+  </div>
+
+  <main>
+    <section id="projets">
+      <h2 class="rv">Mes projets</h2>
+      <p class="sub rv">Ce que j’ai construit récemment.</p>
+      <article class="project rv">
+        <div class="win" aria-hidden="true">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="rows">
+            <div class="row">#101 Imprimante en panne <span class="badge wip">En cours</span></div>
+            <div class="row">#102 Accès au wifi <span class="badge ok">Résolu</span></div>
+            <div class="row">#103 Nouveau compte email <span class="badge">Ouvert</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>🎫 HELPDESK</h3>
+          <p>Application de gestion de tickets de support : les utilisateurs signalent un problème, l’équipe le suit jusqu’à sa résolution.</p>
+          <p>Réalisée pendant mon stage, avec une API Laravel et une interface React.</p>
+          <ul class="tags"><li>Laravel</li><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>MySQL</li></ul>
+          <!-- Si tu mets le repo en public, ce lien marchera pour tout le monde -->
+          <a href="https://github.com/ikramzerhouni/HELPDESK">Voir le code sur GitHub</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="competences">
+      <h2 class="rv">Compétences</h2>
+      <p class="sub rv">Les outils que j’utilise tous les jours.</p>
+      <div class="skills">
+        <div class="skill rv"><span class="em">🧠</span><h3>Backend</h3><div class="chips"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">API REST</span><span class="chip">MySQL</span></div></div>
+        <div class="skill rv"><span class="em">🎨</span><h3>Frontend</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Tailwind CSS</span></div></div>
+        <div class="skill rv"><span class="em">🧰</span><h3>Outils</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Composer</span><span class="chip">npm</span></div></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact rv">
+        <h2>Travaillons ensemble 💌</h2>
+        <p>Je cherche un stage ou un premier poste en développement web. Écris-moi, je réponds vite !</p>
+        <a class="btn main" href="mailto:ikramzerhouni22@gmail.com">ikramzerhouni22@gmail.com</a>
+        <div class="links">
+          <a class="btn" href="https://github.com/ikramzerhouni">GitHub</a>
+          <!-- LinkedIn : ajoute ici <a class="btn" href="TON_LIEN">LinkedIn</a> -->
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Fait avec 💗 par Ikram · Safi, Maroc</footer>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// apparition au scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+if(!calm){
+  // texte qui s'écrit
+  const words=['Développeuse web full-stack','Passionnée de Laravel','Fan de React','Chercheuse de stage 💼'];
+  const t=document.getElementById('typed');let w=0,c=0,del=false;
+  (function tick(){
+    const word=words[w];
+    t.textContent=word.slice(0,c);
+    if(!del&&c===word.length){del=true;return setTimeout(tick,1600)}
+    if(del&&c===0){del=false;w=(w+1)%words.length}
+    c+=del?-1:1;
+    setTimeout(tick,del?40:80);
+  })();
+  // cœurs qui montent
+  const icons=['💗','🌸','✨','💕','🎀'];
+  setInterval(()=>{
+    const s=document.createElement('span');
+    s.className='float';
+    s.textContent=icons[Math.floor(Math.random()*icons.length)];
+    s.style.left=Math.random()*100+'vw';
+    s.style.fontSize=(1+Math.random()*1.4)+'rem';
+    s.style.animationDuration=(8+Math.random()*6)+'s';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),14000);
+  },1100);
+}
+</script>
+</body>
+</html>
